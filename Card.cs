@@ -2,12 +2,20 @@ namespace MiniMonopoly;
 
 public class Card
 {
+    internal static Deck communityChest = new(Deck.CommunityCards);
+    internal static Deck chance = new(Deck.ChanceCards);
+    
     public enum Type
     {
+        /// Payload is the index of the space to advance to
         AdvanceToSquare,
+        /// Payload is the Space.Type to advance to
         AdvanceToNearest,
+        /// Payload is ignored
         GetOutOfJailFree,
+        /// Payload is the number of spaces to move backwards
         GoBack,
+        /// Payload is ignored
         Ignored
     }
 
@@ -26,7 +34,36 @@ public class Card
         _payload = payload;
     }
 
-    void handle(Player player)
+    /**
+     * Performs the action related to this card on the given player.
+     */
+    public void Handle(Player player)
     {
+        switch (_type)
+        {
+            case Type.AdvanceToSquare:
+                player.square = _payload;
+                break;
+            case Type.AdvanceToNearest:
+                // Search board for next square after the player that matches the payload
+                for (uint i = player.square + 1; i != player.square; i = (uint)(++i % Space.Board.Length))
+                {
+                    if ((uint)Space.Board[i]._type != _payload)
+                        continue;
+
+                    player.square = i;
+                    break;
+                }
+                break;
+            case Type.GetOutOfJailFree:
+                player.inJail = false;
+                --player.outOfJailCardCount;
+                break;
+            case Type.GoBack:
+                player.square -= _payload;
+                break;
+            case Type.Ignored: break;
+            default: throw new ArgumentOutOfRangeException();
+        }
     }
 }
