@@ -2,19 +2,19 @@ namespace MiniMonopoly;
 
 public class Deck
 {
-    public static Card[] ChanceCards =
+    public static readonly Card[] ChanceCards =
     [
+        new (Card.Type.AdvanceToSquare, 39),
         new (Card.Type.AdvanceToSquare, 0),
-        new (Card.Type.AdvanceToSquare, 0),
-        new (Card.Type.AdvanceToSquare, 0),
-        new (Card.Type.AdvanceToSquare, 0),
-        new (Card.Type.AdvanceToNearest, 0),
-        new (Card.Type.AdvanceToNearest, 0),
-        new (Card.Type.AdvanceToNearest, 0),
+        new (Card.Type.AdvanceToSquare, 24),
+        new (Card.Type.AdvanceToSquare, 11),
+        new (Card.Type.AdvanceToNearest, (uint)Space.Type.Railroad),
+        new (Card.Type.AdvanceToNearest, (uint)Space.Type.Railroad),
+        new (Card.Type.AdvanceToNearest, (uint)Space.Type.Utility),
         new (Card.Type.Ignored, 0),
         new (Card.Type.GetOutOfJailFree, 0),
         new (Card.Type.GoBack, 3),
-        new (Card.Type.AdvanceToSquare, 0),
+        new (Card.Type.GoToJail, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.Ignored, 0),
@@ -22,14 +22,14 @@ public class Deck
         new (Card.Type.Ignored, 0)
     ];
 
-    public static Card[] CommunityCards =
+    public static readonly Card[] CommunityCards =
     [
         new (Card.Type.AdvanceToSquare, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.GetOutOfJailFree, 0),
-        new (Card.Type.AdvanceToSquare, 0),
+        new (Card.Type.GoToJail, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.Ignored, 0),
         new (Card.Type.Ignored, 0),

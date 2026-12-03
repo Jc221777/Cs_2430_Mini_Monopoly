@@ -13,6 +13,8 @@ public class Card
         AdvanceToNearest,
         /// Payload is ignored
         GetOutOfJailFree,
+        /// Payload is ignored
+        GoToJail,
         /// Payload is the number of spaces to move backwards
         GoBack,
         /// Payload is ignored
@@ -58,6 +60,10 @@ public class Card
             case Type.GetOutOfJailFree:
                 player.inJail = false;
                 --player.outOfJailCardCount;
+                break;
+            case Type.GoToJail:
+                player.inJail = true;
+                player.square = 20;
                 break;
             case Type.GoBack:
                 player.square -= _payload;
