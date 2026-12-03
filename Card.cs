@@ -62,6 +62,10 @@ public class Card
                 player.InJail = true;
                 player.Square = 10;
                 break;
+            case Type.GoToJail:
+                player.inJail = true;
+                player.square = 20;
+                break;
             case Type.GoBack:
                 player.Square -= _payload;
                 break;
