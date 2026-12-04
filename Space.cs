@@ -1,6 +1,6 @@
 namespace MiniMonopoly;
 
-public class Space
+public class Space(Space.Type spaceType)
 {
     public enum Type
     {
@@ -16,13 +16,8 @@ public class Space
         FreeParking
     }
 
-    public Type _type;
-    public uint count;
-    
-    Space(Type type)
-    {
-        _type = type;
-    }
+    public Type SpaceType = spaceType;
+    public uint LandingCount;
 
     public static Space[] Board =
     [

@@ -2,9 +2,6 @@ namespace MiniMonopoly;
 
 public class Card
 {
-    internal static Deck communityChest = new(Deck.CommunityCards);
-    internal static Deck chance = new(Deck.ChanceCards);
-    
     public enum Type
     {
         /// Payload is the index of the space to advance to
@@ -13,6 +10,8 @@ public class Card
         AdvanceToNearest,
         /// Payload is ignored
         GetOutOfJailFree,
+        /// Payload is ignored
+        GoToJail,
         /// Payload is the number of spaces to move backwards
         GoBack,
         /// Payload is ignored
@@ -42,25 +41,29 @@ public class Card
         switch (_type)
         {
             case Type.AdvanceToSquare:
-                player.square = _payload;
+                player.Square = _payload;
                 break;
             case Type.AdvanceToNearest:
                 // Search board for next square after the player that matches the payload
-                for (uint i = player.square + 1; i != player.square; i = (uint)(++i % Space.Board.Length))
+                for (uint i = player.Square + 1; i != player.Square; i = (uint)(++i % Space.Board.Length))
                 {
-                    if ((uint)Space.Board[i]._type != _payload)
+                    if ((uint)Space.Board[i].SpaceType != _payload)
                         continue;
 
-                    player.square = i;
+                    player.Square = i;
                     break;
                 }
                 break;
             case Type.GetOutOfJailFree:
-                player.inJail = false;
-                --player.outOfJailCardCount;
+                player.InJail = false;
+                --player.OutOfJailCardCount;
+                break;
+            case Type.GoToJail:
+                player.InJail = true;
+                player.Square = 10;
                 break;
             case Type.GoBack:
-                player.square -= _payload;
+                player.Square -= _payload;
                 break;
             case Type.Ignored: break;
             default: throw new ArgumentOutOfRangeException();

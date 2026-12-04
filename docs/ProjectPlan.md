@@ -26,17 +26,17 @@ Roles are assigned per project and rotate between projects.
 
 - Platform: GitHub
 - Repository URL: [https://github.com/Jc221777/Cs_2430_Mini_Monopoly](https://github.com/Jc221777/Cs_2430_Mini_Monopoly "https://github.com/Jc221777/Cs_2430_Mini_Monopoly")
-- Instructor invited as viewer by checkpoint?: TBD
+- Instructor invited as viewer by checkpoint?: yes
 
 ## 4) Milestones (Timeline)
 
 | Milestone                             | Target Date | Owner    | Definition of Done                                                   | Status (NS/IP/D) | Evidence Link / Pointer |
 | ------------------------------------- | ----------- | -------- | -------------------------------------------------------------------- | ---------------- | ----------------------- |
-| Repo set up + skeleton running        | TBD         | Thaddeus | Repository created and initial program runs.                         | IP               |                         |
-| Complete team checkpoint              | TBD         | Tristan  | Project plan, two design artifacts, and instructor access completed. | IP               |                         |
-| Implement core simulation             | TBD         | Team     | Board, movement rules, cards, and both jail strategies implemented.  | NS               |                         |
-| Implement batch simulation and output | TBD         | Team     | Required simulations run and results are saved and summarized.       | NS               |                         |
-| Complete verification                 | TBD         | Jasey    | Tests completed and results verified.                                | NS               |                         |
+| Repo set up + skeleton running        | TBD         | Thaddeus | Repository created and initial program runs.                         | D               | [link](https://github.com/Jc221777/Cs_2430_Mini_Monopoly), [5275acc](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/5275acc1522cc2e79dc4642643b94ac75ff5f997)                        |
+| Complete team checkpoint              | 12/4/26     | Tristan  | Project plan, two design artifacts, and instructor access completed. | D               | [2b86a07](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/2b86a075c3521b715754543d7f5055bef788e519) ,  [8056c53](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/8056c53b8324010941851f986136ecbfcaf67259)                      |
+| Implement core simulation             | TBD         | Team     | Board, movement rules, cards, and both jail strategies implemented.  | D               | [b53f7bb](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/b53f7bb852ff64561ee473d963cebffebbabe060)                          |
+| Implement batch simulation and output | TBD         | Team     | Required simulations run and results are saved and summarized.       | IP               |                         |
+| Complete verification                 | TBD         | Jasey    | Tests completed and results verified.                                | IP               |                         |
 | Complete Team Report                  | TBD         | Team     | Report completed according to assignment requirements.               | NS               |                         |
 | Complete Team Video                   | TBD         | Team     | Video recorded with contributions from all team members.             | NS               |                         |
 | Package and submit project            | TBD         | Tristan  | All required deliverables prepared for submission.                   | NS               |                         |
@@ -45,14 +45,14 @@ Roles are assigned per project and rotate between projects.
 
 | ID  | Task                                           | Owner          | Due Date | Status (NS/IP/D) | Evidence Link / Pointer | Notes / Dependencies |
 | --- | ---------------------------------------------- | -------------- | -------- | ---------------- | ----------------------- | -------------------- |
-| 1   | Create repository and project structure        | Thaddeus       | TBD      | IP               |                         | N/A                  |
-| 2   | Complete project plan and design artifacts     | Tristan / Team | TBD      | IP               |                         | N/A                  |
-| 3   | Implement board and data structures            | Team           | TBD      | NS               |                         | Task 1               |
-| 4   | Implement turn engine and movement rules       | Team           | TBD      | NS               |                         | Task 3               |
-| 5   | Implement both jail strategies                 | Team           | TBD      | NS               |                         | Task 4               |
-| 6   | Implement batch simulation and data collection | Team           | TBD      | NS               |                         | Tasks 4–5            |
+| 1   | Create repository and project structure        | Thaddeus / Jasey| TBD      | D               |  [link](https://github.com/Jc221777/Cs_2430_Mini_Monopoly), [5275acc](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/5275acc1522cc2e79dc4642643b94ac75ff5f997)                          | N/A                  |
+| 2   | Complete project plan and design artifacts     | Tristan / Team | TBD      | D               |   [2b86a07](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/2b86a075c3521b715754543d7f5055bef788e519) ,  [8056c53](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/8056c53b8324010941851f986136ecbfcaf67259)                          | N/A                  |
+| 3   | Implement board and data structures            | Team           | TBD      | D               |   [59d4158](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/59d415862334b9fb25aa94534d92b0814c342814)                      | Task 1               |
+| 4   | Implement turn engine and movement rules       | Team           | TBD      | D               |   [1e2b101](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/1e2b101ed70fc54a523767e7007fcb2f04a74cd5)                      | Task 3               |
+| 5   | Implement both jail strategies                 | Team           | TBD      | D               |  [43a0d9e](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/43a0d9edee49b30ee82e5eebfb339fedac30437b)                       | Task 4               |
+| 6   | Implement batch simulation and data collection | Team           | TBD      | IP               |                         | Tasks 4–5            |
 | 7   | Implement comparative output                   | Team           | TBD      | NS               |                         | Task 6               |
-| 8   | Create and run tests                           | Jasey / Team   | TBD      | NS               |                         | N/A                  |
+| 8   | Create and run tests                           | Jasey / Team   | TBD      | IP               |                         | N/A                  |
 | 9   | Verify simulation results                      | Jasey          | TBD      | NS               |                         | Tasks 6–8            |
 | 10  | Complete team report                           | Team           | TBD      | NS               |                         | Task 9               |
 | 11  | Complete team video                            | Team           | TBD      | NS               |                         | N/A                  |
