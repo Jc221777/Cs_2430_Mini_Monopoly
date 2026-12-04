@@ -60,7 +60,7 @@ public class Card
                 break;
             case Type.GoToJail:
                 player.InJail = true;
-                player.Square = 20;
+                player.Square = 10;
                 break;
             case Type.GoBack:
                 player.Square -= _payload;

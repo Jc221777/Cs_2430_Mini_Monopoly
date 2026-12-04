@@ -50,7 +50,7 @@ public static class Simulation
                         _chance.Draw().Handle(_player);
                         break;
                     case Space.Type.GoToJail:
-                        _player.Square = 20;
+                        _player.Square = 10;
                         _player.InJail = true;
                         break;
                     default: throw new ArgumentOutOfRangeException();
