@@ -26,7 +26,7 @@ public static class Simulation
                 if (_player.InJail)
                 {
                     if (_player.OutOfJailCardCount > 0) --_player.OutOfJailCardCount;
-                    else if (!_player.UsingStrategyA && dice0 != dice1 && ++_player.DoubleAttempts < 3) return;
+                    else if (!_player.UsingStrategyA && dice0 != dice1 && ++_player.DoubleAttempts < 3) continue;
                     _player.InJail = false;
                     _player.DoubleAttempts = 0;
                 }
