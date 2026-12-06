@@ -21,9 +21,7 @@ public static class Simulation
                 uint dice0 = (uint)(fixedRoll ?? Random.Shared.Next(0, 36));
                 uint dice1 = dice0 % 6 + 1;
                 dice0 = dice0 / 6 + 1;
-                
-               
-
+        
                 // Handle jail
                 if (player.InJail)
                 {
@@ -48,7 +46,6 @@ public static class Simulation
 
                     }  
                 }
-               
         
                 player.Square = (uint)((player.Square + dice0 + dice1) % Space.Board.Length);
 
