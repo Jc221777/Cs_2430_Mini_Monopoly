@@ -25,20 +25,7 @@ public static class Simulation
                 uint dice1 = dice0 % 6 + 1;
                 dice0 = dice0 / 6 + 1;
                 
-                if (!player.InJail)//only do the following if the player is not in jail
-                {
-                    if (dice0 == dice1) ++player.DoublesCount; // if rolled a doubles up the doubles count
-                    else if (dice0 != dice1) player.DoublesCount = 0; //otherwise set the doubles count back to 0
-
-                    if (player.DoublesCount == 3) //if player rolled three doubles send him to jail and end his turn
-                    {
-                        player.InJail = true;
-                        player.Square = 10;
-                        player.DoublesCount = 0;
-                        continue;
-
-                    }
-                }
+               
 
                 // Handle jail
                 if (player.InJail)
@@ -48,6 +35,23 @@ public static class Simulation
                     player.InJail = false;
                     player.DoubleAttempts = 0;
                 }
+                else //if player is not in jail
+                {
+                    if (dice0 == dice1) ++player.DoublesCount; // if rolled a doubles up the doubles count
+                    else  player.DoublesCount = 0; //otherwise set the doubles count back to 0
+
+                    if (player.DoublesCount == 3) //if player rolled three doubles send him to jail and end his turn
+                    {
+                        player.InJail = true;
+                        player.Square = 10;
+                        ++_board[player.Square].LandingCount;
+                        player.DoublesCount = 0;
+                        
+                        continue;
+
+                    }  
+                }
+               
         
                 player.Square = (uint)((player.Square + dice0 + dice1) % Space.Board.Length);
 
