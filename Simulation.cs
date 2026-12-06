@@ -2,14 +2,14 @@ namespace MiniMonopoly;
 
 public static class Simulation
 {
-    private class Context(bool usesStrategyA, int turnCount)
+    public class Context(bool usesStrategyA, int turnCount, int? fixedRoll = null)
     {
         private readonly Deck _communityChest = new(Deck.CommunityCards);
         private readonly Deck _chance = new(Deck.ChanceCards);
 
         private readonly Space[] _board = [.. Space.Board.Select(item => new Space(item.SpaceType))];
         
-        private readonly Player _player = new(usesStrategyA);
+        public readonly Player player = new(usesStrategyA);
 
         public uint[] LandingCounts { get; } = new uint[Space.Board.Length];
         public double[] LandingCountProbability { get; } = new double[Space.Board.Length];
@@ -21,23 +21,23 @@ public static class Simulation
             while (++i <= turnCount)
             {
                 // Roll two dice :)
-                uint dice0 = (uint)Random.Shared.NextInteger(0, 36);
+                uint dice0 = (uint)(fixedRoll ?? Random.Shared.Next(0, 36));
                 uint dice1 = dice0 % 6 + 1;
                 dice0 = dice0 / 6 + 1;
         
                 // Handle jail
-                if (_player.InJail)
+                if (player.InJail)
                 {
-                    if (_player.OutOfJailCardCount > 0) --_player.OutOfJailCardCount;
-                    else if (!_player.UsingStrategyA && dice0 != dice1 && ++_player.DoubleAttempts < 3) continue;
-                    _player.InJail = false;
-                    _player.DoubleAttempts = 0;
+                    if (player.OutOfJailCardCount > 0) --player.OutOfJailCardCount;
+                    else if (!player.UsingStrategyA && dice0 != dice1 && ++player.DoubleAttempts < 3) continue;
+                    player.InJail = false;
+                    player.DoubleAttempts = 0;
                 }
         
-                _player.Square = (uint)((_player.Square + dice0 + dice1) % Space.Board.Length);
+                player.Square = (uint)((player.Square + dice0 + dice1) % Space.Board.Length);
 
                 // Act based on space
-                switch (_board[_player.Square].SpaceType)
+                switch (_board[player.Square].SpaceType)
                 {
                     case Space.Type.Property:
                     case Space.Type.Utility:
@@ -47,20 +47,20 @@ public static class Simulation
                     case Space.Type.Go:
                     case Space.Type.Tax: break;
                     case Space.Type.CommunityChest:
-                        _communityChest.Draw().Handle(_player);
+                        _communityChest.Draw().Handle(player);
                         break;
                     case Space.Type.Chance:
-                        _chance.Draw().Handle(_player);
+                        _chance.Draw().Handle(player);
                         break;
                     case Space.Type.GoToJail:
-                        _player.Square = 10;
-                        _player.InJail = true;
+                        player.Square = 10;
+                        player.InJail = true;
                         break;
                     default: throw new ArgumentOutOfRangeException();
                 }
 
                 // Update square count
-                ++_board[_player.Square].LandingCount;
+                ++_board[player.Square].LandingCount;
             }
             
             // Compile report data
