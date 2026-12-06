@@ -71,17 +71,18 @@ public class SimulationTests
         
         
     }
-
+    //test to ensure player goes to jail after rolling 3 doubles
     [Test]
     public void TestToEnsurePlayerGoesToJailAfter3Doubles()
     {
+        //create new context with fixed dice rolls of double 1's
         _context = new Simulation.Context(false, 3, fixedRoll: 0); 
         
        
        
         
         _context.Run();
-        
+        //ensure player is in jail and is on space 10
         Assert.Multiple(() =>
         {
             Assert.That(_context.player.InJail, Is.True);
