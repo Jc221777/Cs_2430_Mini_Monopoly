@@ -44,7 +44,7 @@ public static class Simulation
                         
                         continue;
 
-                    }  
+                    }
                 }
         
                 player.Square = (uint)((player.Square + dice0 + dice1) % Space.Board.Length);
