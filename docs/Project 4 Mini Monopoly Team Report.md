@@ -14,7 +14,7 @@ Semester: Fall
 
 Author: Jasey C,Tristan T,Thaddeus Schlep
 
-# Programming Project 3: Optimal Selection
+# Programming Project 4: Mini Monopoly
 
  ## **Part 01 Introduction** - Tristan
 
