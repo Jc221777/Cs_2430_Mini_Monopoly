@@ -77,20 +77,40 @@ public static class Simulation
             threads[i].Start();
         }
 
-        // Wait for and analyze simulation results
+        // Wait for, collect, and write simulation results
         uint[] totalLandingsA = new uint[Space.Board.Length];
         uint[] totalLandingsB = new uint[Space.Board.Length];
+        uint[] landingsForMillionRunsA = new uint[Space.Board.Length];
+        uint[] landingsForMillionRunsB = new uint[Space.Board.Length];
         for (uint i = 0; i < contexts.Length; ++i)
         {
             threads[i].Join();
+            
             if (i < simulationsPerStrategy)  // using strategy A
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
                     totalLandingsA[j] += contexts[i].Board[j].LandingCount;
             else
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
                     totalLandingsB[j] += contexts[i].Board[j].LandingCount;
+
+            if (i % turnCounts.Length != 3) continue;  // skip if not a million run
+
+            if (i < simulationsPerStrategy)  // using strategy A
+                for (uint j = 0; j < contexts[i].Board.Length; ++j)
+                    landingsForMillionRunsA[j] += contexts[i].Board[j].LandingCount;
+            else
+                for (uint j = 0; j < contexts[i].Board.Length; ++j)
+                    landingsForMillionRunsB[j] += contexts[i].Board[j].LandingCount;
         }
+        FileStream stream = new FileStream("../../results.csv", FileMode.Create);
+        StreamWriter writer = new StreamWriter(stream);
+        writer.Write("A,B\n");
+        for (uint i = 1; i < landingsForMillionRunsA.Length; ++i)
+            writer.Write($"{landingsForMillionRunsA[i]},{landingsForMillionRunsB[i]}\n");
+        writer.Close();
+        stream.Close();
         
+        // Analyze simulation results
         const uint maxHighestLandingCounts = 5;
         uint[] highestLandingCountsA = new uint[maxHighestLandingCounts];
         uint[] highestLandingCountsB = new uint[maxHighestLandingCounts];
