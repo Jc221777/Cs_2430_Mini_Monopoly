@@ -7,17 +7,14 @@ public static class Simulation
         private readonly Deck _communityChest = new(Deck.CommunityCards);
         private readonly Deck _chance = new(Deck.ChanceCards);
 
-        private readonly Space[] _board = [.. Space.Board.Select(item => new Space(item.SpaceType))];
+        public readonly Space[] Board = [.. Space.Board.Select(item => new Space(item.SpaceType))];
         
         private readonly Player _player = new(usesStrategyA);
 
-        public uint[] LandingCounts { get; } = new uint[Space.Board.Length];
-        public double[] LandingCountProbability { get; } = new double[Space.Board.Length];
-        
         public void Run()
         {
             // Run the simulation
-            int i = 0;
+            uint i = 0;
             while (++i <= turnCount)
             {
                 // Roll two dice :)
@@ -37,7 +34,7 @@ public static class Simulation
                 _player.Square = (uint)((_player.Square + dice0 + dice1) % Space.Board.Length);
 
                 // Act based on space
-                switch (_board[_player.Square].SpaceType)
+                switch (Board[_player.Square].SpaceType)
                 {
                     case Space.Type.Property:
                     case Space.Type.Utility:
@@ -60,14 +57,7 @@ public static class Simulation
                 }
 
                 // Update square count
-                ++_board[_player.Square].LandingCount;
-            }
-            
-            // Compile report data
-            for (i = 0; i < _board.Length; ++i)
-            {
-                LandingCounts[i] = _board[i].LandingCount;
-                LandingCountProbability[i] = (double)LandingCounts[i] / turnCount;
+                ++Board[_player.Square].LandingCount;
             }
         }
     }
@@ -80,25 +70,52 @@ public static class Simulation
         uint simulationsPerStrategy = (uint)contexts.Length / 2;
         Thread[] threads = new Thread[contexts.Length];
         int[] turnCounts = [1000, 10000, 100000, 1000000];
-        for (int i = 0; i < contexts.Length; ++i)
+        for (uint i = 0; i < contexts.Length; ++i)
         {
             Context context = contexts[i] = new Context(i < simulationsPerStrategy, turnCounts[i % turnCounts.Length]);
             threads[i] = new Thread(context.Run);
             threads[i].Start();
         }
 
-        // Wait for and display simulation results
-        for (int i = 0; i < contexts.Length; ++i)
+        // Wait for and analyze simulation results
+        uint[] totalLandingsA = new uint[Space.Board.Length];
+        uint[] totalLandingsB = new uint[Space.Board.Length];
+        for (uint i = 0; i < contexts.Length; ++i)
         {
             threads[i].Join();
-            Console.WriteLine(
-                "{0} # {1} @ [{2}]\n\t[{3}]\n\t[{4}]",
-                i < simulationsPerStrategy ? 'A' : 'B',
-                i / turnCounts.Length % simulationCount,
-                turnCounts[i % turnCounts.Length],
-                string.Join(", ", contexts[i].LandingCounts),
-                string.Join(", ", contexts[i].LandingCountProbability)
-            );
+            if (i < simulationsPerStrategy)  // using strategy A
+                for (uint j = 0; j < contexts[i].Board.Length; ++j)
+                    totalLandingsA[j] += contexts[i].Board[j].LandingCount;
+            else
+                for (uint j = 0; j < contexts[i].Board.Length; ++j)
+                    totalLandingsB[j] += contexts[i].Board[j].LandingCount;
         }
+        
+        const uint maxHighestLandingCounts = 5;
+        uint[] highestLandingCountsA = new uint[maxHighestLandingCounts];
+        uint[] highestLandingCountsB = new uint[maxHighestLandingCounts];
+        for (uint i = 0; i < Space.Board.Length; ++i)
+        {
+            for (uint j = 0; j < maxHighestLandingCounts; ++j)
+            {
+                if (totalLandingsA[highestLandingCountsA[j]] > totalLandingsA[i])
+                {
+                    highestLandingCountsA[j] = i;
+                    break;
+                }
+            }
+            for (uint j = 0; j < maxHighestLandingCounts; ++j)
+            {
+                if (totalLandingsB[highestLandingCountsB[j]] > totalLandingsB[i])
+                {
+                    highestLandingCountsB[j] = i;
+                    break;
+                }
+            }
+        }
+        
+        // Analyze simulation results
+        Console.WriteLine("A: [{0}]", string.Join(", ", highestLandingCountsA));
+        Console.WriteLine("B: [{0}]", string.Join(", ", highestLandingCountsB));
     }
 }
