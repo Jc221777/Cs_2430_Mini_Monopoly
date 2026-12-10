@@ -105,33 +105,38 @@ public static class Simulation
         // Wait for, collect, and write simulation results
         uint[] totalLandingsA = new uint[Space.Board.Length];
         uint[] totalLandingsB = new uint[Space.Board.Length];
-        uint[] landingsForMillionRunsA = new uint[Space.Board.Length];
-        uint[] landingsForMillionRunsB = new uint[Space.Board.Length];
+        uint[][] landingsForRunsA = new uint[turnCounts.Length][];
+        uint[][] landingsForRunsB = new uint[turnCounts.Length][];
+        for (uint i = 0; i < turnCounts.Length; ++i)
+        {
+            landingsForRunsA[i] = new uint[Space.Board.Length];
+            landingsForRunsB[i] = new uint[Space.Board.Length];
+        }
         for (uint i = 0; i < contexts.Length; ++i)
         {
             threads[i].Join();
             
             if (i < simulationsPerStrategy)  // using strategy A
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
-                    totalLandingsA[j] += contexts[i].Board[j].LandingCount;
-            else
-                for (uint j = 0; j < contexts[i].Board.Length; ++j)
+                {
                     totalLandingsB[j] += contexts[i].Board[j].LandingCount;
-
-            if (i % turnCounts.Length != 3) continue;  // skip if not a million run
-
-            if (i < simulationsPerStrategy)  // using strategy A
-                for (uint j = 0; j < contexts[i].Board.Length; ++j)
-                    landingsForMillionRunsA[j] += contexts[i].Board[j].LandingCount;
+                    landingsForRunsA[i % turnCounts.Length][j] += contexts[i].Board[j].LandingCount;
+                }
             else
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
-                    landingsForMillionRunsB[j] += contexts[i].Board[j].LandingCount;
+                {
+                    totalLandingsA[j] += contexts[i].Board[j].LandingCount;
+                    landingsForRunsB[i % turnCounts.Length][j] += contexts[i].Board[j].LandingCount;
+                }
         }
         FileStream stream = new FileStream("../../results.csv", FileMode.Create);
         StreamWriter writer = new StreamWriter(stream);
-        writer.Write("A,B\n");
-        for (uint i = 0; i < landingsForMillionRunsA.Length; ++i)
-            writer.Write($"{landingsForMillionRunsA[i] / 10000.0},{landingsForMillionRunsB[i] / 10000.0}\n");
+        writer.Write("A1000,B1000,A10000,B10000,A100000,B100000\n");
+        for (uint i = 0; i < Space.Board.Length; ++i)
+            for (uint j = 0; j < turnCounts.Length; ++j)
+                writer.Write($"{landingsForRunsA[j][i] / (turnCounts[j] / (double)simulationCount)}," +
+                             $"{landingsForRunsB[j][i] / (turnCounts[j] / (double)simulationCount)}" +
+                             $"{(j == turnCounts.Length - 1 ? '\n' : ',')}");
         writer.Close();
         stream.Close();
         
@@ -158,9 +163,35 @@ public static class Simulation
                 }
             }
         }
+
+        // Collect average landings
+        double[] averageDiffs = new double[(turnCounts.Length - 1) * 2];
+        for (uint i = 0; i < turnCounts.Length - 1; ++i)
+        {
+            for (uint j = 0; j < Space.Board.Length; ++j)
+            {
+                averageDiffs[i * 2] += Math.Abs(
+                    landingsForRunsA[i][j] / (turnCounts[i] / (double)simulationCount) -
+                    landingsForRunsA[i + 1][j] / (turnCounts[i + 1] / (double)simulationCount)
+                );
+                averageDiffs[i * 2 + 1] += Math.Abs(
+                    landingsForRunsB[i][j] / (turnCounts[i] / (double)simulationCount) -
+                    landingsForRunsB[i + 1][j] / (turnCounts[i + 1] / (double)simulationCount)
+                );
+            }
+        }
+
+        for (uint i = 0; i < turnCounts.Length; ++i)
+            averageDiffs[i] /= Space.Board.Length;
         
-        // Analyze simulation results
-        Console.WriteLine("A: [{0}]", string.Join(", ", highestLandingCountsA));
-        Console.WriteLine("B: [{0}]", string.Join(", ", highestLandingCountsB));
+        // Output results
+        Console.WriteLine($"Average difference in square landing probability from n=1,000   to n=10,000    using strategy A: {averageDiffs[0]}");
+        Console.WriteLine($"Average difference in square landing probability from n=1,000   to n=10,000    using strategy B: {averageDiffs[1]}");
+        Console.WriteLine($"Average difference in square landing probability from n=10,000  to n=100,000   using strategy A: {averageDiffs[2]}");
+        Console.WriteLine($"Average difference in square landing probability from n=10,000  to n=100,000   using strategy B: {averageDiffs[3]}");
+        Console.WriteLine($"Average difference in square landing probability from n=100,000 to n=1,000,000 using strategy A: {averageDiffs[4]}");
+        Console.WriteLine($"Average difference in square landing probability from n=100,000 to n=1,000,000 using strategy B: {averageDiffs[5]}");
+        Console.WriteLine("Top 5 most landed on squares using strategy A: [{0}]", string.Join(", ", highestLandingCountsA));
+        Console.WriteLine("Top 5 most landed on squares using strategy B: [{0}]", string.Join(", ", highestLandingCountsB));
     }
 }
