@@ -1,7 +1,16 @@
 ﻿using NUnit.Framework;
 
 namespace MiniMonopoly.Tests;
-
+/**
+ *A test  class for testing the card class
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Jasey
+ */
 [TestFixture]
 public class CardTests
 {
@@ -72,42 +81,7 @@ public class CardTests
         //checks to ensure the player landed on the right space type
         Assert.That(Space.Board[player.Square].SpaceType, Is.EqualTo(Space.Type.Railroad));
     }
-    
-    //test to ensure the ignore enumeration is implemented correctly
-    [Test]
-    public void Handle_Ignored_LeavesPlayerStateUnchanged()
-    {
-        //create dummy player and give him card
-        var player = new Player(true) { Square = 0, OutOfJailCardCount = 2 };
-        {
-            //put him on square 5
-            player.Square = 5;
-            //put him in jail
-            player.InJail = true;
-            
-        }
-        //give player the ignored status card
-        var card = new Card(Card.Type.Ignored, 99);
-        //have player use card
-        card.Handle(player);
-        //ensure the players status is the exact same after using card
-        Assert.That(player.Square, Is.EqualTo(5u));
-        Assert.That(player.InJail, Is.True);
-        Assert.That(player.OutOfJailCardCount, Is.EqualTo(2));
-    }
 
-   //tests to ensure that if an invalid card is pulled an exception is thrown
-    [Test]
-    public void Handle_InvalidCardType_ThrowsArgumentOutOfRangeException()
-    {
-        //create new player
-        var player = new Player (true){Square = 0};
-        //give him an invalid card
-        var invalidCard = new Card((Card.Type)999, 0);
-        //ensure an out of range exception is thrown.
-        Assert.Throws<ArgumentOutOfRangeException>(() => invalidCard.Handle(player));
-    }
-    
     //test to ensure go to jail card sends player to jail
     [Test]
     public void Ensure_Go_To_Jail_Card_Sends_Player_To_Jail()

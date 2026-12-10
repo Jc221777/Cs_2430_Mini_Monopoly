@@ -2,7 +2,16 @@
 using NUnit.Framework.Internal;
 
 namespace MiniMonopoly.Tests;
-
+/**
+ *A test  class for testing the simulation class
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Jasey
+ */
 [TestFixture]
 public class SimulationTests
 {
@@ -15,16 +24,16 @@ public class SimulationTests
         _context = new Simulation.Context(false, 1, fixedRoll: 7);
         
         //put player in jail
-        _context.player.InJail = true;
-        _context.player.Square = 10;
+        _context.Player.InJail = true;
+        _context.Player.Square = 10;
        
         //run the context class
         _context.Run();
         
         Assert.Multiple(() =>
         {
-            Assert.That(_context.player.InJail, Is.False);
-            Assert.That(_context.player.Square, Is.EqualTo(14));
+            Assert.That(_context.Player.InJail, Is.False);
+            Assert.That(_context.Player.Square, Is.EqualTo(14));
         });
         
     }
@@ -36,20 +45,21 @@ public class SimulationTests
         _context = new Simulation.Context(false, 3, fixedRoll: 1);
         
         //put player in jail
-        _context.player.InJail = true;
-        _context.player.Square = 10;
+        _context.Player.InJail = true;
+        _context.Player.Square = 10;
        
         //run the context class
         _context.Run();
         
         Assert.Multiple(() =>
         {
-            Assert.That(_context.player.InJail, Is.False);
-            Assert.That(_context.player.Square, Is.EqualTo(13));
+            Assert.That(_context.Player.InJail, Is.False);
+            Assert.That(_context.Player.Square, Is.EqualTo(13));
         });
         
     }
-//Tests to ensure player successfully uses strategy A to get out of jail
+    
+    //Tests to ensure player successfully uses strategy A to get out of jail
     [Test]
     public void TestToEnsurePlayerUsesStrategyAInJail()
     {
@@ -57,36 +67,32 @@ public class SimulationTests
         _context = new Simulation.Context(true, 2, fixedRoll: 1); 
         
         //put player in jail
-        _context.player.InJail = true;
-        _context.player.Square = 10;
+        _context.Player.InJail = true;
+        _context.Player.Square = 10;
         
         _context.Run();
         
         //assert that player successfully got out of jail and moved in one turn 
         Assert.Multiple(() =>
         {
-            Assert.That(_context.player.InJail, Is.False);
-            Assert.That(_context.player.Square, Is.EqualTo(16));
+            Assert.That(_context.Player.InJail, Is.False);
+            Assert.That(_context.Player.Square, Is.EqualTo(16));
         });
-        
-        
     }
+    
     //test to ensure player goes to jail after rolling 3 doubles
     [Test]
     public void TestToEnsurePlayerGoesToJailAfter3Doubles()
     {
         //create new context with fixed dice rolls of double 1's
-        _context = new Simulation.Context(false, 3, fixedRoll: 0); 
-        
-       
-       
+        _context = new Simulation.Context(false, 3, fixedRoll: 0);
         
         _context.Run();
         //ensure player is in jail and is on space 10
         Assert.Multiple(() =>
         {
-            Assert.That(_context.player.InJail, Is.True);
-            Assert.That(_context.player.Square, Is.EqualTo(10));
+            Assert.That(_context.Player.InJail, Is.True);
+            Assert.That(_context.Player.Square, Is.EqualTo(10));
         });
         
         
@@ -98,19 +104,20 @@ public class SimulationTests
     {
         _context = new Simulation.Context(false, 1, fixedRoll: 0);   
         
-        _context.player.InJail = true;
-        _context.player.Square = 10;
-        _context.player.OutOfJailCardCount = 1;
+        _context.Player.InJail = true;
+        _context.Player.Square = 10;
+        _context.Player.OutOfJailCardCount = 1;
         
         _context.Run();
         
         Assert.Multiple(() =>
         {
-            Assert.That(_context.player.InJail, Is.False);
-            Assert.That(_context.player.Square, Is.EqualTo(12));
+            Assert.That(_context.Player.OutOfJailCardCount, Is.EqualTo(0));
+            Assert.That(_context.Player.InJail, Is.False);
+            Assert.That(_context.Player.Square, Is.EqualTo(12));
         });
         
     }
 
-
+ 
 }

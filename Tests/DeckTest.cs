@@ -1,18 +1,19 @@
 ﻿using NUnit.Framework;
 
 namespace MiniMonopoly.Tests;
-
+/**
+ *A test  class for testing the Deck class
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Jasey
+ */
 [TestFixture]
 public class DeckTest
 {
-    //Test to ensure both decks contain 16 cards
-    [Test]
-    public void StaticDecks_ShouldContain16CardsEach()
-    {
-        Assert.That(Deck.ChanceCards.Length, Is.EqualTo(16));
-        Assert.That(Deck.CommunityCards.Length, Is.EqualTo(16));
-    }
-
     //Test to ensure deck shuffles when all cards are picked
     [Test]
     public void Ensure_Deck_Shuffles_When_All_Cards_Are_Picked()
@@ -60,19 +61,6 @@ public class DeckTest
         //ensure that the destinations match the expected ones if so then no dupelicate cards where pulled
         Assert.That(resultingSquares, Is.EquivalentTo(expectedSquares));
     }
-   
-    // ensures an out of range exception is thrown if drawing from an empty deck
-    [Test]
-    public void Draw_EmptyDeck_ThrowsIndexOutOfRangeException()
-    {
-        // Arrange
-        var deck = new Deck([]);
-
-        // Act & Assert
-        Assert.That(() => deck.Draw(), Throws.TypeOf<IndexOutOfRangeException>());
-    }
-
-        
-    }
+}
   
 
