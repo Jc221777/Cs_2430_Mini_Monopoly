@@ -13,9 +13,9 @@
 
 ## 1. Introduction – Tristan
 
-- State the main question: Which Monopoly squares are landed on the most, and does the jail strategy matter?
-- Explain why simulation is an appropriate method for answering this question.
-- Write 1–2 introductory paragraphs.
+In the game of Monopoly movement is largely determined by random dice rolls, but not all squares have a equal probability of being landed on. Things like Chance and Community Chest cards as well as consecutive doubles, and jail rules all end up influencing what squares end up getting more frequently visited. In this project we simulate movement along a 40 square monopoly board using two different jail strategies to generate data and determine how they differ on their landing probabilities.
+
+Simulation ends up being suitable for this problem because of how much random factors create complexity in predicting outcomes. Being able to simulate increasingly larger amounts of turns under two different strategies allows for empirical patterns to be found in how theses strategies may meaningfully impact the landing probability of each square in the game.
 
 ## 2. Methods / Implementation – Thaddeus
 
