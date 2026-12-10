@@ -1,15 +1,25 @@
 namespace MiniMonopoly;
-
+/**
+ * Runs the simulations of our monopoly board as well as handles dice rolls and the
+ * elements of jail
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Thaddeus
+ */
 public static class Simulation
 {
-    private class Context(bool usesStrategyA, int turnCount)
+    public class Context(bool usesStrategyA, int turnCount, int? fixedRoll = null)
     {
         private readonly Deck _communityChest = new(Deck.CommunityCards);
         private readonly Deck _chance = new(Deck.ChanceCards);
 
         public readonly Space[] Board = [.. Space.Board.Select(item => new Space(item.SpaceType))];
         
-        private readonly Player _player = new(usesStrategyA);
+        public readonly Player Player = new(usesStrategyA);
 
         public void Run()
         {
@@ -18,23 +28,38 @@ public static class Simulation
             while (++i <= turnCount)
             {
                 // Roll two dice :)
-                uint dice0 = (uint)Random.Shared.NextInteger(0, 36);
+                uint dice0 = (uint)(fixedRoll ?? Random.Shared.Next(0, 36));
                 uint dice1 = dice0 % 6 + 1;
                 dice0 = dice0 / 6 + 1;
         
                 // Handle jail
-                if (_player.InJail)
+                if (Player.InJail)
                 {
-                    if (_player.OutOfJailCardCount > 0) --_player.OutOfJailCardCount;
-                    else if (!_player.UsingStrategyA && dice0 != dice1 && ++_player.DoubleAttempts < 3) continue;
-                    _player.InJail = false;
-                    _player.DoubleAttempts = 0;
+                    if (Player.OutOfJailCardCount > 0) --Player.OutOfJailCardCount;
+                    else if (!Player.UsingStrategyA && dice0 != dice1 && ++Player.DoubleAttempts < 3) continue;
+                    Player.InJail = false;
+                    Player.DoubleAttempts = 0;
+                }
+                else //if player is not in jail
+                {
+                    if (dice0 == dice1) ++Player.DoublesCount; // if rolled a doubles up the doubles count
+                    else  Player.DoublesCount = 0; //otherwise set the doubles count back to 0
+
+                    if (Player.DoublesCount == 3) //if player rolled three doubles send him to jail and end his turn
+                    {
+                        Player.InJail = true;
+                        Player.Square = 10;
+                        ++Board[Player.Square].LandingCount;
+                        Player.DoublesCount = 0;
+                        
+                        continue;
+                    }
                 }
         
-                _player.Square = (uint)((_player.Square + dice0 + dice1) % Space.Board.Length);
+                Player.Square = (uint)((Player.Square + dice0 + dice1) % Space.Board.Length);
 
                 // Act based on space
-                switch (Board[_player.Square].SpaceType)
+                switch (Board[Player.Square].SpaceType)
                 {
                     case Space.Type.Property:
                     case Space.Type.Utility:
@@ -44,20 +69,20 @@ public static class Simulation
                     case Space.Type.Go:
                     case Space.Type.Tax: break;
                     case Space.Type.CommunityChest:
-                        _communityChest.Draw().Handle(_player);
+                        _communityChest.Draw().Handle(Player);
                         break;
                     case Space.Type.Chance:
-                        _chance.Draw().Handle(_player);
+                        _chance.Draw().Handle(Player);
                         break;
                     case Space.Type.GoToJail:
-                        _player.Square = 10;
-                        _player.InJail = true;
+                        Player.Square = 10;
+                        Player.InJail = true;
                         break;
                     default: throw new ArgumentOutOfRangeException();
                 }
 
                 // Update square count
-                ++Board[_player.Square].LandingCount;
+                ++Board[Player.Square].LandingCount;
             }
         }
     }

@@ -1,5 +1,15 @@
 namespace MiniMonopoly;
-
+/**
+ * Simulates the deck elements of monopoly including both chance decks and community decks
+ * as well as discard pile and shuffling
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Jasey
+ */
 public class Deck
 {
     public static readonly Card[] ChanceCards =

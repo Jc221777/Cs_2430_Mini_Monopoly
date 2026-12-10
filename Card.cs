@@ -1,5 +1,14 @@
 namespace MiniMonopoly;
-
+/**
+ * Handles all of the card elements in our simulation
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Thaddeus
+ */
 public class Card
 {
     public enum Type

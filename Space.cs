@@ -1,5 +1,14 @@
 namespace MiniMonopoly;
-
+/**
+ * Simulates all of the elements of the spaces on the board like types of properties, utilities
+ *
+ * Team 03
+ * Jasey Christensen, Thaddeus Schlep & Tristan Taj
+ * CS 2430, section 002
+ * Programming Project 3: Optimal selection
+ *
+ * @author Thaddeus
+ */
 public class Space(Space.Type spaceType)
 {
     public enum Type
