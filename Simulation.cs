@@ -105,8 +105,8 @@ public static class Simulation
         FileStream stream = new FileStream("../../results.csv", FileMode.Create);
         StreamWriter writer = new StreamWriter(stream);
         writer.Write("A,B\n");
-        for (uint i = 1; i < landingsForMillionRunsA.Length; ++i)
-            writer.Write($"{landingsForMillionRunsA[i]},{landingsForMillionRunsB[i]}\n");
+        for (uint i = 0; i < landingsForMillionRunsA.Length; ++i)
+            writer.Write($"{landingsForMillionRunsA[i] / 10000.0},{landingsForMillionRunsB[i] / 10000.0}\n");
         writer.Close();
         stream.Close();
         
