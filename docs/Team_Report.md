@@ -11,7 +11,7 @@
 
 ---
 
-## 1. Introduction – Tristan
+## 1. Introduction
 
 In the game of Monopoly movement is largely determined by random dice rolls, but not all squares have a equal probability of being landed on. Things like Chance and Community Chest cards as well as consecutive doubles, and jail rules all end up influencing what squares get more frequently visited. In this project we simulate movement along a 40 square monopoly board using two different jail strategies to generate data and determine how they differ on their landing probabilities.
 
