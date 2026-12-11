@@ -121,13 +121,13 @@ public static class Simulation
             if (i < simulationsPerStrategy)  // using strategy A
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
                 {
-                    if (i % turnCounts.Length == 3) totalLandingsForMillionsB[j] += contexts[i].Board[j].LandingCount;
+                    if (i % turnCounts.Length == 3) totalLandingsForMillionsA[j] += contexts[i].Board[j].LandingCount;
                     totalLandingsPerNa[i % turnCounts.Length][j] += contexts[i].Board[j].LandingCount;
                 }
             else
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
                 {
-                    if (i % turnCounts.Length == 3) totalLandingsForMillionsA[j] += contexts[i].Board[j].LandingCount;
+                    if (i % turnCounts.Length == 3) totalLandingsForMillionsB[j] += contexts[i].Board[j].LandingCount;
                     totalLandingsPerNb[i % turnCounts.Length][j] += contexts[i].Board[j].LandingCount;
                 }
         }
