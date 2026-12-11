@@ -14,4 +14,6 @@ Communication lead
 ## Thaddeus
 Implementation lead
 
- - 
+ - Wrote the simulation code
+ - Wrote the graph generating Python script
+ - Wrote sections 2 and 6 of the team report
