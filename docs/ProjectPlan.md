@@ -35,8 +35,8 @@ Roles are assigned per project and rotate between projects.
 | Repo set up + skeleton running        | TBD         | Thaddeus | Repository created and initial program runs.                         | D               | [link](https://github.com/Jc221777/Cs_2430_Mini_Monopoly), [5275acc](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/5275acc1522cc2e79dc4642643b94ac75ff5f997)                        |
 | Complete team checkpoint              | 12/4/26     | Tristan  | Project plan, two design artifacts, and instructor access completed. | D               | [2b86a07](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/2b86a075c3521b715754543d7f5055bef788e519) ,  [8056c53](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/8056c53b8324010941851f986136ecbfcaf67259)                      |
 | Implement core simulation             | TBD         | Team     | Board, movement rules, cards, and both jail strategies implemented.  | D               | [b53f7bb](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/b53f7bb852ff64561ee473d963cebffebbabe060)                          |
-| Implement batch simulation and output | TBD         | Team     | Required simulations run and results are saved and summarized.       | IP               |                         |
-| Complete verification                 | TBD         | Jasey    | Tests completed and results verified.                                | IP               |                         |
+| Implement batch simulation and output | TBD         | Team     | Required simulations run and results are saved and summarized.       | D               |                         |
+| Complete verification                 | TBD         | Jasey    | Tests completed and results verified.                                | D               |                         |
 | Complete Team Report                  | TBD         | Team     | Report completed according to assignment requirements.               | NS               |                         |
 | Complete Team Video                   | TBD         | Team     | Video recorded with contributions from all team members.             | NS               |                         |
 | Package and submit project            | TBD         | Tristan  | All required deliverables prepared for submission.                   | NS               |                         |
@@ -50,14 +50,14 @@ Roles are assigned per project and rotate between projects.
 | 3   | Implement board and data structures            | Team           | TBD      | D               |   [59d4158](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/59d415862334b9fb25aa94534d92b0814c342814)                      | Task 1               |
 | 4   | Implement turn engine and movement rules       | Team           | TBD      | D               |   [1e2b101](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/1e2b101ed70fc54a523767e7007fcb2f04a74cd5)                      | Task 3               |
 | 5   | Implement both jail strategies                 | Team           | TBD      | D               |  [43a0d9e](https://github.com/Jc221777/Cs_2430_Mini_Monopoly/commit/43a0d9edee49b30ee82e5eebfb339fedac30437b)                       | Task 4               |
-| 6   | Implement batch simulation and data collection | Team           | TBD      | IP               |                         | Tasks 4–5            |
-| 7   | Implement comparative output                   | Team           | TBD      | NS               |                         | Task 6               |
-| 8   | Create and run tests                           | Jasey / Team   | TBD      | IP               |                         | N/A                  |
-| 9   | Verify simulation results                      | Jasey          | TBD      | NS               |                         | Tasks 6–8            |
-| 10  | Complete team report                           | Team           | TBD      | NS               |                         | Task 9               |
-| 11  | Complete team video                            | Team           | TBD      | NS               |                         | N/A                  |
-| 12  | Complete README and CONTRIBUTIONS.md           | Tristan / Team | TBD      | NS               |                         | N/A                  |
-| 13  | Package and submit deliverables                | Tristan        | TBD      | NS               |                         | Tasks 9–12           |
+| 6   | Implement batch simulation and data collection | Team           | TBD      | D               |                         | Tasks 4–5            |
+| 7   | Implement comparative output                   | Team           | TBD      | D               |                         | Task 6               |
+| 8   | Create and run tests                           | Jasey / Team   | TBD      | D               |                         | N/A                  |
+| 9   | Verify simulation results                      | Jasey          | TBD      | D               |                         | Tasks 6–8            |
+| 10  | Complete team report                           | Team           | TBD      | D               |                         | Task 9               |
+| 11  | Complete team video                            | Team           | TBD      | D               |                         | N/A                  |
+| 12  | Complete README and CONTRIBUTIONS.md           | Tristan / Team | TBD      | D               |                         | N/A                  |
+| 13  | Package and submit deliverables                | Tristan        | TBD      | D               |                         | Tasks 9–12           |
 
 ## 6) Verification Plan
 
