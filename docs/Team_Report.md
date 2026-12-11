@@ -179,7 +179,7 @@ At n = 1,000,000 the top 5 squares most visited under each of the monopoly landi
 
 with the numbers presented as percentages.
 
-![Monopoly Landing Distribution Difference Between Strategies](images/strategy-comparison.png)
+![Monopoly Landing Distribution Difference Between Strategies](strategy-comparison.png)
 
 These results indicate that a difference in jail strategy did not significantly affect which squares were most landed on, with the highest difference being on square 10 (Jail), where Strategy A was 3.62433% compared to Strategy B's 3.64352%, a difference of only 0.01919 percentage points. Squares 7 and 21 also showed relatively large differences of 0.01409 and 0.01302 percentage points respectively. Both strategies featured square 10 (Jail) as the most frequented square.
 
