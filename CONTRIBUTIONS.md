@@ -1,7 +1,11 @@
 ## Jasey
 Verification lead
 
-- 
+- Added a testing class using Nunit for the card class
+- Added a testing class using Nunit for the deck class
+- Added a testing class using Nunit for the simulations class
+- Finished the output section of the team report
+- implemented the roll 3 doubles go to jail functionality in the simulation class
 
 ## Tristan
 Communication lead
