@@ -177,7 +177,7 @@ At n = 1,000,000 the top 5 squares most visited under each of the monopoly landi
 - A: [10, 0, 11, 24, 15]
 - B: [10, 0, 11, 24, 15]
 
-with the numbers presented as percentages.
+ below is a graph of the landing percentages for n = 1,000,000 for both strategies of each square.
 
 ![Monopoly Landing Distribution Difference Between Strategies](strategy-comparison.png)
 
