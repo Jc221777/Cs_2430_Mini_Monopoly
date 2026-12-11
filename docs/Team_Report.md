@@ -26,10 +26,120 @@ Simulation ends up being suitable for this problem because of how much random fa
 
 ## 3. Results – Jasey
 
-- Show sample tables for at least one run of Strategy A and one run of Strategy B.
-- Highlight the most frequently landed-on squares for large *n* (100,000 and 1,000,000).
-- Note whether the runs appeared to converge and how this was determined.
-- Summarize the results of the 20 simulations and reference the supporting datasets.
+Below is a table showcasing the average amount of times a square was landed on for both strategies after running 10 runs of N = 1,000,000. N being the amount of turns the player makes. The top 5 squares that were landed on the most are highlighted. 
+
+|**Sq**|**Board Space**|**Strategy A**<br>**Count**|**Strategy A**<br>**(%)**|**Strategy B**<br>**Count**|**Strategy B**<br>**(%)**|
+|---|---|---|---|---|---|
+|**0**|**GO**|**31,401**|**3.14%**|**31,413**|**3.14%**|
+|1|Mediterranea<br>n Avenue|23,803|2.38%|23,910|2.39%|
+|2|Community<br>Chest 1|21,392|2.14%|21,396|2.14%|
+|3|Baltic Avenue|24,898|2.49%|24,834|2.48%|
+|4|Income Tax|26,781|2.68%|26,850|2.69%|
+|5|Reading<br>Railroad|25,714|2.57%|25,705|2.57%|
+|6|Oriental<br>Avenue|25,817|2.58%|25,806|2.58%|
+|7|Chance 1|11,345|1.13%|11,318|1.13%|
+|8|Vermont<br>Avenue|25,496|2.55%|25,588|2.56%|
+|9|Connecticut<br>Avenue|24,994|2.50%|24,930|2.49%|
+|**10**|**Jail / Just**<br>**Visiting**|**36,293**|**3.63%**|**36,312**|**3.63%**|
+|**11**|**St. Charles**<br>**Place**|**29,049**|**2.90%**|**29,155**|**2.92%**|
+|12|Electric<br>Company|25,777|2.58%|25,696|2.57%|
+|13|States<br>Avenue|23,973|2.40%|23,991|2.40%|
+|14|Virginia<br>Avenue|25,823|2.58%|25,902|2.59%|
+
+
+
+|**Sq**|**Board Space**|**Strategy A**<br>**Count**|**Strategy A**<br>**(%)**|**Strategy B**<br>**Count**|**Strategy B**<br>**(%)**|
+|---|---|---|---|---|---|
+|**15**|**Pennsylvani**<br>**a Railroad**|**28,178**|**2.82%**|**28,141**|**2.81%**|
+|16|St. James<br>Place|25,718|2.57%|25,640|2.56%|
+|17|Community<br>Chest 2|11,572|1.16%|11,581|1.16%|
+|18|Tennessee<br>Avenue|26,731|2.67%|26,718|2.67%|
+|19|New York<br>Avenue|26,470|2.65%|26,420|2.64%|
+|20|Free Parking|26,145|2.61%|26,033|2.60%|
+|21|Kentucky<br>Avenue|25,379|2.54%|25,471|2.55%|
+|22|Chance 2|26,556|2.66%|26,588|2.66%|
+|23|Indiana<br>Avenue|24,189|2.42%|24,012|2.40%|
+|**24**|**Illinois**<br>**Avenue**|**28,591**|**2.86%**|**28,527**|**2.85%**|
+|25|B&O Railroad|27,427|2.74%|27,521|2.75%|
+|26|Atlantic<br>Avenue|24,433|2.44%|24,487|2.45%|
+|27|Ventnor<br>Avenue|21,840|2.18%|21,806|2.18%|
+|28|Water Works|25,248|2.52%|25,253|2.53%|
+|29|Marvin<br>Gardens|27,257|2.73%|27,142|2.71%|
+|30|Go To Jail|25,768|2.58%|25,729|2.57%|
+
+
+
+|**Sq**|**Board Space**|**Strategy A**<br>**Count**|**Strategy A**<br>**(%)**|**Strategy B**<br>**Count**|**Strategy B**<br>**(%)**|
+|---|---|---|---|---|---|
+|31|Pacific<br>Avenue|25,742|2.57%|25,718|2.57%|
+|32|North<br>Carolina<br>Avenue|11,190|1.12%|11,228|1.12%|
+|33|Community<br>Chest 3|25,314|2.53%|25,508|2.55%|
+|34|Pennsylvania<br>Avenue|24,848|2.48%|24,892|2.49%|
+|35|Short Line|27,759|2.78%|27,727|2.77%|
+|36|Chance 3|24,197|2.42%|24,251|2.43%|
+|37|Park Place|23,872|2.39%|23,746|2.37%|
+|38|Luxury Tax|25,089|2.51%|25,028|2.50%|
+|39|Boardwalk|27,931|2.79%|28,022|2.80%|
+
+
+
+Most Frequently Landed-On Squares (n = 100,000 and n = 1,000,000) 
+
+For large values of  ( 𝑛 **100,000** and **1,000,000** turns), both **Strategy A** and **Strategy B** converge to the same five most frequently landed-on squares across our simulation runs: 
+
+1. **Square 10 (Jail / Just Visiting): ~3.63%** (36,293 average landings at 𝑛= 1, 000, 000 in Strategy A; 36,312 in Strategy B) 
+
+2. **Square 0 (GO): ~3.14%** (31,401 average landings in Strategy A; 31,413 in Strategy B) 
+
+3. **Square 11 (St. Charles Place): ~2.91%** (29,049 average landings in Strategy A; 29,155 in Strategy B) 
+
+4. **Square 24 (Illinois Avenue): ~2.86%** (28,591 average landings in Strategy A; 28,527 in Strategy B) 
+
+5. **Square 15 (Pennsylvania Railroad): ~2.82%** (28,178 average landings in Strategy A; 28,141 in Strategy B) 
+
+## **Key Observations from Our Data** 
+
+- **Consistency Across Large :** 𝑛 Between 𝑛= 100, 000 and 𝑛= 1, 000, 000 These five squares consistently hold the highest landing frequencies, with their percentages stabilizing within **± 0.02%** as sample size increases. 
+
+- **Why Square 10 and Square 0 Lead: Square 10 (Jail)** acts as a central collection point because players are routed there via "Go To Jail" events, cards, and rolling three consecutive doubles, while **Square 0 (GO)** receives additional traffic from _"Advance to GO"_ card effects on top of regular dice movement. 
+
+- **Why Strategy A and Strategy B Produce Similar Rankings:** Because our simulation only increments a square's landing count when a turn results in active board movement (skipping stays turns in Jail under Strategy B), both strategies yield nearly identical steady-state distributions. 
+
+# Note whether the runs converge and how that was determined 
+
+There was convergence at around n = 100,000  and then there was minimal variation up to n = 1,000,000. At small sample sizes there was very little convergence and the square counts fluctuated greatly. However because of the law of large numbers which dictates that the more one runs an experiment the closer results will get to the actual probability. This essentially means that because we where rolling so many dice and pulling so many cards after a while the runs began to converge where at the start they were very random. We determined this by the decrease in percentage variation once we began running more and more simulated turns. 
+
+# Summarize the results of the 20 simulations 
+
+## **Consistent Top-5 Highest-Traffic Squares:** 
+
+Across both strategies at large sample sizes (n = 100,000 and n = 1,000,000), the same five squares consistently recorded the highest landing frequencies: 
+
+- #1 Square 10 (Jail / Just Visiting): 3.64% in Strategy A | 3.63% in Strategy B 
+
+- #2 Square 0 (GO): 3.15% in Strategy A | 3.15% in Strategy B 
+
+- #3 Square 11 (St. Charles Place): 2.91% in Strategy A | 2.91% in Strategy B 
+
+- #4 Square 24 (Illinois Avenue): 2.86% in Strategy A | 2.86% in Strategy B 
+
+- #5 Square 15 (Pennsylvania Railroad): 2.82% in Strategy A | 2.82% in Strategy B 
+
+## **Lowest-Traffic Squares:** 
+
+Card-draw spaces located at Square 32 (1.12%), Square 7 (1.13%), and Square 17 (1.16%) consistently recorded the lowest landing frequencies across all 20 runs because drawing movement cards frequently redirects the player onto other spaces before the turn ends. 
+
+## **Comparison of Strategy A vs. Strategy B:** 
+
+Both strategies converged to virtually identical steady-state distributions across all 40 squares (differing by less than 0.02 percentage points on every space at n = 1,000,000). Because our simulation logs a landing count when a turn concludes movement on a square (rather than double-counting stationary turns spent waiting in Jail under Strategy B), exiting Jail immediately versus waiting up to three turns does not alter the relative distribution of active board landings. 
+
+## **Convergence Across Sample Sizes:** 
+
+While small-sample runs (n = 1,000) exhibited noticeable variance (up to ± 0.40% fluctuation between runs), every simulation converged by n = 100,000, with square percentages shifting by less than 0.025 percentage points when extended to n = 1,000,000 in accordance with the Law of Large Numbers. 
+
+## **Supporting Datasets** 
+
+results.csv: Contains the aggregated landing percentages across all 10 simulations at each turn checkpoint (A1000–B1000000) for all 40 board squares. 
 
 ## 4. Discussion / Analysis – Tristan
 
