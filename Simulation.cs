@@ -10,6 +10,8 @@ namespace MiniMonopoly;
  *
  * @author Thaddeus
  */
+
+using System.Linq;
 public static class Simulation
 {
     public class Context(bool usesStrategyA, int turnCount, int? fixedRoll = null)
@@ -103,8 +105,8 @@ public static class Simulation
         }
 
         // Wait for, collect, and write simulation results
-        uint[] totalLandingsA = new uint[Space.Board.Length];
-        uint[] totalLandingsB = new uint[Space.Board.Length];
+        uint[] totalLandingsForMillionsA = new uint[Space.Board.Length];
+        uint[] totalLandingsForMillionsB = new uint[Space.Board.Length];
         uint[][] totalLandingsPerNa = new uint[turnCounts.Length][];
         uint[][] totalLandingsPerNb = new uint[turnCounts.Length][];
         for (uint i = 0; i < turnCounts.Length; ++i)
@@ -119,13 +121,13 @@ public static class Simulation
             if (i < simulationsPerStrategy)  // using strategy A
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
                 {
-                    totalLandingsB[j] += contexts[i].Board[j].LandingCount;
+                    if (i % turnCounts.Length == 3) totalLandingsForMillionsB[j] += contexts[i].Board[j].LandingCount;
                     totalLandingsPerNa[i % turnCounts.Length][j] += contexts[i].Board[j].LandingCount;
                 }
             else
                 for (uint j = 0; j < contexts[i].Board.Length; ++j)
                 {
-                    totalLandingsA[j] += contexts[i].Board[j].LandingCount;
+                    if (i % turnCounts.Length == 3) totalLandingsForMillionsA[j] += contexts[i].Board[j].LandingCount;
                     totalLandingsPerNb[i % turnCounts.Length][j] += contexts[i].Board[j].LandingCount;
                 }
         }
@@ -143,26 +145,21 @@ public static class Simulation
         // Analyze simulation results
         const uint maxHighestLandingCounts = 5;
         uint[] highestLandingCountsA = new uint[maxHighestLandingCounts];
+        Array.Copy(totalLandingsForMillionsA.Index()
+                                 .OrderByDescending(num => num.Item)
+                                 .Select(num => (uint)num.Index)
+                                 .ToArray(),
+            highestLandingCountsA,
+            highestLandingCountsA.Length
+        );
         uint[] highestLandingCountsB = new uint[maxHighestLandingCounts];
-        for (uint i = 0; i < Space.Board.Length; ++i)
-        {
-            for (uint j = 0; j < maxHighestLandingCounts; ++j)
-            {
-                if (totalLandingsA[highestLandingCountsA[j]] > totalLandingsA[i])
-                {
-                    highestLandingCountsA[j] = i;
-                    break;
-                }
-            }
-            for (uint j = 0; j < maxHighestLandingCounts; ++j)
-            {
-                if (totalLandingsB[highestLandingCountsB[j]] > totalLandingsB[i])
-                {
-                    highestLandingCountsB[j] = i;
-                    break;
-                }
-            }
-        }
+        Array.Copy(totalLandingsForMillionsB.Index()
+                                            .OrderByDescending(num => num.Item)
+                                            .Select(num => (uint)num.Index)
+                                            .ToArray(),
+            highestLandingCountsB,
+            highestLandingCountsB.Length
+        );
 
         // Collect average landings
         double[] averageDiffsA = new double[turnCounts.Length - 1];
