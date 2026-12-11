@@ -162,19 +162,63 @@ results.csv: Contains the aggregated landing percentages across all 10 simulatio
 
 ## 4. Discussion / Analysis – Tristan
 
-- **Convergence for Strategy A:** How did the percentages for each square change between runs for *n* = 1,000, 10,000, 100,000, and 1,000,000? Did the results stabilize?
-- **Stable value of n for Strategy A:** Was there a value of *n* after which the distribution was nearly the same between runs? How was this determined?
-- **Strategy A and B comparison:** At *n* = 1,000,000, were the results noticeably different? Which squares showed the largest differences?
-- **Jail effect:** Did the choice of jail strategy noticeably affect the landing probabilities of squares near Jail or squares frequently jumped to by cards (e.g., Illinois Avenue, St. Charles Place, and Boardwalk)? Explain.
-- **Multiple players:** Would the answers to the first three questions change if multiple players were simulated? Why or why not?
-- Discuss how increasing *n* reduces fluctuation in the context of the Law of Large Numbers.
-- Explain any meaningful differences between runs and reference the relevant tables or figures.
+### Convergence for Strategy A
+
+As the number of turns increased, the average difference decreased going from 0.14475 at 10,000 runs to 0.042804 at 100,000 runs and then further all the way down to 0.01086 at 1,000,000 runs. Indicating that the results approach stabilization as n increases.
+
+### Distribution Stability
+
+The simulation appears to approach stabilization once n reached 100,000 and above, where the average difference came down to 0.01086 percentage points. This was determined by comparing the average difference in landing probabilities between consecutive simulation sizes.
+
+### Comparison of Strategy A and Strategy B
+
+At n = 1,000,000 the top 5 squares most visited under each of the monopoly landing strategies are identical for Strategy A and Strategy B. These are:
+
+- A: [10, 0, 11, 24, 15]
+- B: [10, 0, 11, 24, 15]
+
+with the numbers presented as percentages.
+
+![Monopoly Landing Distribution Difference Between Strategies](images/strategy-comparison.png)
+
+These results indicate that a difference in jail strategy did not significantly affect which squares were most landed on, with the highest difference being on square 10 (Jail), where Strategy A was 3.62433% compared to Strategy B's 3.64352%, a difference of only 0.01919 percentage points. Squares 7 and 21 also showed relatively large differences of 0.01409 and 0.01302 percentage points respectively. Both strategies featured square 10 (Jail) as the most frequented square.
+
+### Effect of Jail Strategy
+
+Theoretically, the choice of jail strategy should impact which squares are most commonly visited due to changing when the player resumes movement, where attempting to roll doubles leads to a different distribution of potential movement distances than leaving Jail immediately.
+
+But in our simulation this predicted difference was not particularly noticeable, with the most visited squares being the same across the different strategies and the differences in landing probabilities being marginal.
+
+The squares near Jail like Illinois Avenue, St. Charles Place, and Boardwalk, showed very little difference in landing probabilities (being 0.00178, 0.00112, and 0.00398 percentage points respectively). Which suggests that the jail strategy that was used had very little influence on the overall landing distribution in our simulation.
+
+### Implications of Simulating Multiple Players
+
+Since we’re not accounting for interactions between players in our simulation, we wouldn’t expect the number of players to greatly affect the results.
+
+Although players share the same Chance and Community Chest decks so their draws are dependent, but in the long term, the effects would even out for most of the squares, meaning that to an approximation, the results would be the same.
+
+Also, if a larger number of players was being simulated, then this may lead to less fluctuation with fewer turns per player (although this would not change the actual answers to questions 1-3 since player interactions are ignored).
+
+### Effect of Sample Size and the Law of Large Numbers
+
+According to the Law of Large Numbers, as the number of turns increases, the resulting landing probabilities should begin to approach their underlying probabilities. This can be seen in our simulation where the average difference consistently decreases as n increases, with both strategies approaching stabilization.
+
+### Differences Between Simulation Runs
+
+| Simulation transition | Strategy A | Strategy B |
+|---|---:|---:|
+| 1,000 to 10,000 | 0.144750 | 0.124700 |
+| 10,000 to 100,000 | 0.042805 | 0.030993 |
+| 100,000 to 1,000,000 | 0.010860 | 0.010179 |
+
+As shown in the graph above, the landing probability differences between the two strategies decrease significantly as n increases. The biggest differences are when transitioning from 1,000 to 10,000 simulations, with Strategy B’s differences being slightly smaller at every step.
 
 ## 5. Conclusion – Tristan
 
-- Summarize the main findings.
-- Explain what was learned about simulation and empirical probability.
+- In conclusion, our simulation found that despite the game of monopoly be largely determined by a non stop series of random chances, if given enough turns patterns begin to emerge. Where the landing probabilities become distinct and predictable and approach a point of stability. additionally our simulation show cased that the choice of jail strategy didn't have too big of a sway over landing probability distribution.
 
+- This project is a prime example for how simulation can be used to tackle complex situations where there is a large degree of random factors influencing an outcome. Despite this randomness the Law of large Numbers explains that patterns are bound to emerge where random fluctuation reach a point of insignificance and empirical probabilities can be found.
+ 
 ## 6. Summary of Work Done / Lessons Learned – Thaddeus
 
 The simulation was fairly simple to implement. The biggest simplification was the exclusion of money. Without money, the logic for getting out of jail was quite a bit easier to implement. One thing that did work well was separating the data for each simulation. This not only allowed us to run all the simulations in parallel, but also made it easier to ensure that no data from one simulation 'leaked' into another to ruin our results. Something that did not work well is the `Deck` and `Player` classes. The `Player` class can easily be, and probably should be, folded into the `Context` class. The only case in which we would want a distinct `Player` class is if we wanted to run a simulation with multiple players. Since this was out of scope for this project, that simplification would have been beneficial. Furthermore, the `Deck` class contains two copies of the cards. Only one copy is needed. Because we do not actually erase the cards as they are drawn, we could have just reshuffled the draw pile in place and updated the counter rather than keeping the original around and copying like we did.
