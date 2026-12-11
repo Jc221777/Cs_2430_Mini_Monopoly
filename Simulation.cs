@@ -1,4 +1,7 @@
 namespace MiniMonopoly;
+
+using System.Linq;
+
 /**
  * Runs the simulations of our monopoly board as well as handles dice rolls and the
  * elements of jail
@@ -10,8 +13,6 @@ namespace MiniMonopoly;
  *
  * @author Thaddeus
  */
-
-using System.Linq;
 public static class Simulation
 {
     public class Context(bool usesStrategyA, int turnCount, int? fixedRoll = null)
