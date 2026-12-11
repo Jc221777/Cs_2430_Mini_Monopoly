@@ -7,7 +7,7 @@ namespace MiniMonopoly.Tests;
  * Team 03
  * Jasey Christensen, Thaddeus Schlep & Tristan Taj
  * CS 2430, section 002
- * Programming Project 3: Optimal selection
+ * Programming Project 4: Monopoly Simulation
  *
  * @author Jasey
  */
