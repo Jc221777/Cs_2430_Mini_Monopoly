@@ -225,4 +225,14 @@ The simulation was fairly simple to implement. The biggest simplification was th
 
 ## 7. Sources – All Team Members
 
-- Cite any external references used, including Monopoly rules, card lists, and published probability distributions, if applicable.
+Alamy Limited. (n.d.). _Monopoly_ . Alamy images. Alamy.Com. Retrieved December 11, 2026, from https://www.alamy.com/stock-photo-monopoly-26595286.html 
+
+Hasbro. (n.d.). _MONOPOLY property trading game from Parker Brothers”_ . Retrieved December 
+
+11, 2026, from https://www.hasbro.com/common/instruct/00009.pdf 
+
+Jenni. (2022, March 11). _List of all monopoly chance & community chest cards (including new cards for 2021)_ . Monopoly Land. https://www.monopolyland.com/list-monopoly-chancecommunity-chest-cards/ 
+
+Pishro-Nik, H. (2014, August 24). _Law of Large Numbers_ . Www.Probabilitycourse.Com. https:// 
+
+www.probabilitycourse.com/chapter7/7_1_1_law_of_large_numbers.php 
