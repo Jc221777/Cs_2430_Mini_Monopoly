@@ -13,16 +13,35 @@
 
 ## 1. Introduction
 
-In the game of Monopoly movement is largely determined by random dice rolls, but not all squares have a equal probability of being landed on. Things like Chance and Community Chest cards as well as consecutive doubles, and jail rules all end up influencing what squares get more frequently visited. In this project we simulate movement along a 40 square monopoly board using two different jail strategies to generate data and determine how they differ on their landing probabilities.
+In the game of Monopoly movement is largely determined by random dice rolls, but not all squares have an equal probability of being landed on. Things like Chance and Community Chest cards as well as consecutive doubles, and jail rules all end up influencing what squares get more frequently visited. In this project we simulate movement along a 40 square monopoly board using two different jail strategies to generate data and determine how they differ on their landing probabilities.
 
 Simulation ends up being suitable for this problem because of how much random factors create complexity in predicting outcomes. Being able to simulate increasingly larger amounts of turns under two different strategies allows for empirical patterns to be found in how theses strategies may meaningfully impact the landing probability of each square in the game.
 
 ## 2. Methods / Implementation – Thaddeus
 
-- Describe how the board, decks, and player state were represented.
-- Describe both jail strategies and where they differ in the code.
-- Explain how deck behavior (shuffle, discard, and reshuffle) matches the chosen interpretation of the rules.
-- Mention the programming language, tools, and any libraries used.
+We chose to use C# for the simulation code because we wanted to branch out from just using Java without taking on learning an entirely different language from scratch. LINQ was the only library used.
+
+The C# simulation program is accompanied by a Python script which creates a chart of the landing probabilities based on the CSV data outputted by the simulation program. `matplotlib` was used to create the chart, and the builtin `csv` module was used to read the CSV data.
+
+### Game Representation
+
+The board is represented with an array of 40 `Space` objects, each of which has a type and a counter for the number of times that it has been landed on.
+
+Each deck is represented with two arrays of `Card` objects, one for the original deck and one for the draw pile. The deck array is automatically copied into the draw pile and reshuffled when the last card is drawn.
+
+We enforced adherence to the chosen interpretation of the rules by ensuring that when a card is drawn it cannot be drawn again until the deck is reshuffled, and that the deck is only reshuffled after all cards have been drawn. Tests were written to ensure this behaviour.
+
+A player's state is represented by the `Player` class, and consists of information regarding everything from the player's position, jail status, and strategy to the number of get out of jail cards, and doubles counts.
+
+### Jail Strategies
+
+The two jail strategies are handled in `Simulation.Context.Run()`. The only code that is related to handling the differences between the strategies is a single `if` statement:
+
+```C#
+if (!Player.UsingStrategyA && dice0 != dice1 && ++Player.DoubleAttempts < 3) continue;
+```
+
+where `continue` immediately ends the current turn.
 
 ## 3. Results – Jasey
 
@@ -99,7 +118,7 @@ For large values of  ( 𝑛 **100,000** and **1,000,000** turns), both **Strateg
 
 ## **Key Observations from Our Data** 
 
-- **Consistency Across Large :** 𝑛 Between 𝑛= 100, 000 and 𝑛= 1, 000, 000 These five squares consistently hold the highest landing frequencies, with their percentages stabilizing within **± 0.02%** as sample size increases. 
+- **Consistency Across Large 𝑛:** Between 𝑛= 100, 000 and 𝑛= 1, 000, 000 These five squares consistently hold the highest landing frequencies, with their percentages stabilizing within **± 0.02%** as sample size increases. 
 
 - **Why Square 10 and Square 0 Lead: Square 10 (Jail)** acts as a central collection point because players are routed there via "Go To Jail" events, cards, and rolling three consecutive doubles, while **Square 0 (GO)** receives additional traffic from _"Advance to GO"_ card effects on top of regular dice movement. 
 
@@ -158,7 +177,7 @@ results.csv: Contains the aggregated landing percentages across all 10 simulatio
 
 ## 6. Summary of Work Done / Lessons Learned – Thaddeus
 
-- Write a short reflective paragraph explaining what worked, what did not, and where the simulation had to be simplified.
+The simulation was fairly simple to implement. The biggest simplification was the exclusion of money. Without money, the logic for getting out of jail was quite a bit easier to implement. One thing that did work well was separating the data for each simulation. This not only allowed us to run all the simulations in parallel, but also made it easier to ensure that no data from one simulation 'leaked' into another to ruin our results. Something that did not work well is the `Deck` and `Player` classes. The `Player` class can easily be, and probably should be, folded into the `Context` class. The only case in which we would want a distinct `Player` class is if we wanted to run a simulation with multiple players. Since this was out of scope for this project, that simplification would have been beneficial. Furthermore, the `Deck` class contains two copies of the cards. Only one copy is needed. Because we do not actually erase the cards as they are drawn, we could have just reshuffled the draw pile in place and updated the counter rather than keeping the original around and copying like we did.
 
 ## 7. Sources – All Team Members
 
