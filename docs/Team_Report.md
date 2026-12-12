@@ -45,7 +45,7 @@ where `continue` immediately ends the current turn.
 
 ## 3. Results – Jasey
 
-Below is a table showcasing the average amount of times a square was landed on for both strategies after running 10 runs of N = 1,000,000. N being the amount of turns the player makes. The top 5 squares that were landed on the most are highlighted. 
+Below is a table showcasing the average amount of times a square was landed on for both strategies after running 10 runs of N = 1,000,000. N being the amount of turns the player makes. The top 5 squares that were landed on the most are highlighted.
 
 |**Sq**|**Board Space**|**Strategy A**<br>**Count**|**Strategy A**<br>**(%)**|**Strategy B**<br>**Count**|**Strategy B**<br>**(%)**|
 |---|---|---|---|---|---|
@@ -102,65 +102,51 @@ Below is a table showcasing the average amount of times a square was landed on f
 
 
 
-Most Frequently Landed-On Squares (n = 100,000 and n = 1,000,000) 
+### Most Frequently Landed-On Squares (n = 100,000 and n = 1,000,000)
 
-For large values of  ( 𝑛 **100,000** and **1,000,000** turns), both **Strategy A** and **Strategy B** converge to the same five most frequently landed-on squares across our simulation runs: 
+For large values of  ( 𝑛 **100,000** and **1,000,000** turns), both **Strategy A** and **Strategy B** converge to the same five most frequently landed-on squares across our simulation runs:
 
-1. **Square 10 (Jail / Just Visiting): ~3.63%** (36,293 average landings at 𝑛= 1, 000, 000 in Strategy A; 36,312 in Strategy B) 
+1. **Square 10 (Jail / Just Visiting): ~3.63%** (36,293 average landings at 𝑛= 1, 000, 000 in Strategy A; 36,312 in Strategy B)
+2. **Square 0 (GO): ~3.14%** (31,401 average landings in Strategy A; 31,413 in Strategy B)
+3. **Square 11 (St. Charles Place): ~2.91%** (29,049 average landings in Strategy A; 29,155 in Strategy B)
+4. **Square 24 (Illinois Avenue): ~2.86%** (28,591 average landings in Strategy A; 28,527 in Strategy B)
+5. **Square 15 (Pennsylvania Railroad): ~2.82%** (28,178 average landings in Strategy A; 28,141 in Strategy B)
 
-2. **Square 0 (GO): ~3.14%** (31,401 average landings in Strategy A; 31,413 in Strategy B) 
+### Key Observations from Our Data
 
-3. **Square 11 (St. Charles Place): ~2.91%** (29,049 average landings in Strategy A; 29,155 in Strategy B) 
+- **Consistency Across Large 𝑛:** Between 𝑛= 100, 000 and 𝑛= 1, 000, 000 These five squares consistently hold the highest landing frequencies, with their percentages stabilizing within **± 0.02%** as sample size increases.
+- **Why Square 10 and Square 0 Lead: Square 10 (Jail)** acts as a central collection point because players are routed there via "Go To Jail" events, cards, and rolling three consecutive doubles, while **Square 0 (GO)** receives additional traffic from _"Advance to GO"_ card effects on top of regular dice movement.
+- **Why Strategy A and Strategy B Produce Similar Rankings:** Because our simulation only increments a square's landing count when a turn results in active board movement (skipping stays turns in Jail under Strategy B), both strategies yield nearly identical steady-state distributions.
 
-4. **Square 24 (Illinois Avenue): ~2.86%** (28,591 average landings in Strategy A; 28,527 in Strategy B) 
+### Note whether the runs converge and how that was determined
 
-5. **Square 15 (Pennsylvania Railroad): ~2.82%** (28,178 average landings in Strategy A; 28,141 in Strategy B) 
+There was convergence at around n = 100,000  and then there was minimal variation up to n = 1,000,000. At small sample sizes there was very little convergence and the square counts fluctuated greatly. However because of the law of large numbers which dictates that the more one runs an experiment the closer results will get to the actual probability. This essentially means that because we where rolling so many dice and pulling so many cards after a while the runs began to converge where at the start they were very random. We determined this by the decrease in percentage variation once we began running more and more simulated turns.
 
-## **Key Observations from Our Data** 
+### Lowest-Traffic Squares:
 
-- **Consistency Across Large 𝑛:** Between 𝑛= 100, 000 and 𝑛= 1, 000, 000 These five squares consistently hold the highest landing frequencies, with their percentages stabilizing within **± 0.02%** as sample size increases. 
+Card-draw spaces located at Square 32 (1.12%), Square 7 (1.13%), and Square 17 (1.16%) consistently recorded the lowest landing frequencies across all 20 runs because drawing movement cards frequently redirects the player onto other spaces before the turn ends.
 
-- **Why Square 10 and Square 0 Lead: Square 10 (Jail)** acts as a central collection point because players are routed there via "Go To Jail" events, cards, and rolling three consecutive doubles, while **Square 0 (GO)** receives additional traffic from _"Advance to GO"_ card effects on top of regular dice movement. 
-
-- **Why Strategy A and Strategy B Produce Similar Rankings:** Because our simulation only increments a square's landing count when a turn results in active board movement (skipping stays turns in Jail under Strategy B), both strategies yield nearly identical steady-state distributions. 
-
-# Note whether the runs converge and how that was determined 
-
-There was convergence at around n = 100,000  and then there was minimal variation up to n = 1,000,000. At small sample sizes there was very little convergence and the square counts fluctuated greatly. However because of the law of large numbers which dictates that the more one runs an experiment the closer results will get to the actual probability. This essentially means that because we where rolling so many dice and pulling so many cards after a while the runs began to converge where at the start they were very random. We determined this by the decrease in percentage variation once we began running more and more simulated turns. 
-
-# Summarize the results of the 20 simulations 
-
-## **Consistent Top-5 Highest-Traffic Squares:** 
-
-Across both strategies at large sample sizes (n = 100,000 and n = 1,000,000), the same five squares consistently recorded the highest landing frequencies: 
-
-- #1 Square 10 (Jail / Just Visiting): 3.64% in Strategy A | 3.63% in Strategy B 
-
-- #2 Square 0 (GO): 3.15% in Strategy A | 3.15% in Strategy B 
-
-- #3 Square 11 (St. Charles Place): 2.91% in Strategy A | 2.91% in Strategy B 
-
-- #4 Square 24 (Illinois Avenue): 2.86% in Strategy A | 2.86% in Strategy B 
-
-- #5 Square 15 (Pennsylvania Railroad): 2.82% in Strategy A | 2.82% in Strategy B 
-
-## **Lowest-Traffic Squares:** 
-
-Card-draw spaces located at Square 32 (1.12%), Square 7 (1.13%), and Square 17 (1.16%) consistently recorded the lowest landing frequencies across all 20 runs because drawing movement cards frequently redirects the player onto other spaces before the turn ends. 
-
-## **Comparison of Strategy A vs. Strategy B:** 
+### **Comparison of Strategy A vs. Strategy B:** 
 
 Both strategies converged to virtually identical steady-state distributions across all 40 squares (differing by less than 0.02 percentage points on every space at n = 1,000,000). Because our simulation logs a landing count when a turn concludes movement on a square (rather than double-counting stationary turns spent waiting in Jail under Strategy B), exiting Jail immediately versus waiting up to three turns does not alter the relative distribution of active board landings. 
 
-## **Convergence Across Sample Sizes:** 
+### **Convergence Across Sample Sizes:** 
 
 While small-sample runs (n = 1,000) exhibited noticeable variance (up to ± 0.40% fluctuation between runs), every simulation converged by n = 100,000, with square percentages shifting by less than 0.025 percentage points when extended to n = 1,000,000 in accordance with the Law of Large Numbers. 
 
-## **Supporting Datasets** 
+### Supporting Datasets
 
-results.csv: Contains the aggregated landing percentages across all 10 simulations at each turn checkpoint (A1000–B1000000) for all 40 board squares. 
+results.csv: Contains the aggregated landing percentages across all 10 simulations at each turn checkpoint (A1000–B1000000) for all 40 board squares.
 
 ## 4. Discussion / Analysis – Tristan
+
+### Differences Between Simulation Runs
+
+| Simulation transition | Strategy A | Strategy B |
+| --- | ---: | ---: |
+| 1,000 to 10,000 | 0.144750 | 0.124700 |
+| 10,000 to 100,000 | 0.042805 | 0.030993 |
+| 100,000 to 1,000,000 | 0.010860 | 0.010179 
 
 ### Convergence for Strategy A
 
@@ -177,11 +163,11 @@ At n = 1,000,000 the top 5 squares most visited under each of the monopoly landi
 - A: [10, 0, 11, 24, 15]
 - B: [10, 0, 11, 24, 15]
 
- below is a graph of the landing percentages for n = 1,000,000 for both strategies of each square.
+below is a graph of the landing percentages for n = 1,000,000 for both strategies of each square.
 
 ![Monopoly Landing Distribution Difference Between Strategies](strategy-comparison.png)
 
-These results indicate that a difference in jail strategy did not significantly affect which squares were most landed on, with the highest difference being on square 10 (Jail), where Strategy A was 3.62433% compared to Strategy B's 3.64352%, a difference of only 0.01919 percentage points. Squares 7 and 21 also showed relatively large differences of 0.01409 and 0.01302 percentage points respectively. Both strategies featured square 10 (Jail) as the most frequented square.
+These results indicate that a difference in jail strategy did not significantly affect which squares were most landed on, with the highest difference being on square 10 (Jail), where Strategy A was 3.62433% compared to Strategy B's 3.64352%, a difference of only 0.01919 percentage points. Squares 7 and 21 also showed relatively large differences of 0.01409 and 0.01302 percentage points respectively.
 
 ### Effect of Jail Strategy
 
@@ -203,36 +189,22 @@ Also, if a larger number of players was being simulated, then this may lead to l
 
 According to the Law of Large Numbers, as the number of turns increases, the resulting landing probabilities should begin to approach their underlying probabilities. This can be seen in our simulation where the average difference consistently decreases as n increases, with both strategies approaching stabilization.
 
-### Differences Between Simulation Runs
-
-| Simulation transition | Strategy A | Strategy B |
-|---|---:|---:|
-| 1,000 to 10,000 | 0.144750 | 0.124700 |
-| 10,000 to 100,000 | 0.042805 | 0.030993 |
-| 100,000 to 1,000,000 | 0.010860 | 0.010179 |
-
-As shown in the graph above, the landing probability differences between the two strategies decrease significantly as n increases. The biggest differences are when transitioning from 1,000 to 10,000 simulations, with Strategy B’s differences being slightly smaller at every step.
-
 ## 5. Conclusion – Tristan
 
-- In conclusion, our simulation found that despite the game of monopoly be largely determined by a non stop series of random chances, if given enough turns patterns begin to emerge. Where the landing probabilities become distinct and predictable and approach a point of stability. additionally our simulation show cased that the choice of jail strategy didn't have too big of a sway over landing probability distribution.
+In conclusion, our simulation found that despite the game of monopoly be largely determined by a non stop series of random chances, if given enough turns patterns begin to emerge. Where the landing probabilities become distinct and predictable and approach a point of stability. additionally our simulation show cased that the choice of jail strategy didn't have too big of a sway over landing probability distribution.
 
-- This project is a prime example for how simulation can be used to tackle complex situations where there is a large degree of random factors influencing an outcome. Despite this randomness the Law of large Numbers explains that patterns are bound to emerge where random fluctuation reach a point of insignificance and empirical probabilities can be found.
- 
+This project is a prime example for how simulation can be used to tackle complex situations where there is a large degree of random factors influencing an outcome. Despite this randomness the Law of large Numbers explains that patterns are bound to emerge where random fluctuation reach a point of insignificance and empirical probabilities can be found.
+
 ## 6. Summary of Work Done / Lessons Learned – Thaddeus
 
 The simulation was fairly simple to implement. The biggest simplification was the exclusion of money. Without money, the logic for getting out of jail was quite a bit easier to implement. One thing that did work well was separating the data for each simulation. This not only allowed us to run all the simulations in parallel, but also made it easier to ensure that no data from one simulation 'leaked' into another to ruin our results. Something that did not work well is the `Deck` and `Player` classes. The `Player` class can easily be, and probably should be, folded into the `Context` class. The only case in which we would want a distinct `Player` class is if we wanted to run a simulation with multiple players. Since this was out of scope for this project, that simplification would have been beneficial. Furthermore, the `Deck` class contains two copies of the cards. Only one copy is needed. Because we do not actually erase the cards as they are drawn, we could have just reshuffled the draw pile in place and updated the counter rather than keeping the original around and copying like we did.
 
 ## 7. Sources – All Team Members
 
-Alamy Limited. (n.d.). _Monopoly_ . Alamy images. Alamy.Com. Retrieved December 11, 2026, from https://www.alamy.com/stock-photo-monopoly-26595286.html 
+Alamy Limited. (n.d.). _Monopoly_. Alamy images. Alamy.Com. Retrieved December 11, 2026, from https://www.alamy.com/stock-photo-monopoly-26595286.html
 
-Hasbro. (n.d.). _MONOPOLY property trading game from Parker Brothers”_ . Retrieved December 
+Hasbro. (n.d.). _MONOPOLY property trading game from Parker Brothers”_. Retrieved December 11, 2026, from https://www.hasbro.com/common/instruct/00009.pdf
 
-11, 2026, from https://www.hasbro.com/common/instruct/00009.pdf 
+Jenni. (2022, March 11). _List of all monopoly chance & community chest cards (including new cards for 2021)_. Monopoly Land. https://www.monopolyland.com/list-monopoly-chancecommunity-chest-cards/
 
-Jenni. (2022, March 11). _List of all monopoly chance & community chest cards (including new cards for 2021)_ . Monopoly Land. https://www.monopolyland.com/list-monopoly-chancecommunity-chest-cards/ 
-
-Pishro-Nik, H. (2014, August 24). _Law of Large Numbers_ . Www.Probabilitycourse.Com. https:// 
-
-www.probabilitycourse.com/chapter7/7_1_1_law_of_large_numbers.php 
+Pishro-Nik, H. (2014, August 24). _Law of Large Numbers_. Www.Probabilitycourse.Com. https://www.probabilitycourse.com/chapter7/7_1_1_law_of_large_numbers.php
